@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#07111e">
+  <title>BLUE LOCK — The Battle for 5 Goals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"}}</script>
+  <script type="module" src="game.js"></script>
+</head>
+<body>
+  <div id="game-shell">
+    <canvas id="game"></canvas>
+    <div class="vignette"></div>
+    <header class="top-hud">
+      <div class="brand"><span class="brand-mark">BL</span><span>BLUE LOCK <i>/ 5 GOALS</i></span></div>
+      <div class="scoreboard"><span class="team-name home-name">ISAGI XI</span><strong id="score-home">0</strong><b class="score-dash">:</b><strong id="score-away">0</strong><span class="team-name away-name">RIN XI</span></div>
+      <div class="match-clock"><span class="live-dot"></span><span id="clock">00:00</span><span class="clock-label">PARTIDO</span></div>
+    </header>
+    <div class="match-status" id="match-status"><span class="status-pip"></span><span>FASE DE SELECCIÓN · PARTIDO 01</span></div>
+    <div class="player-readout"><span class="readout-number">11</span><span><b>YOICHI ISAGI</b><small id="player-state">LECTURA DE CAMPO · LISTO</small></span><i class="readout-chevron">↗</i></div>
+    <div class="ability-banner" id="ability-banner"><span>◈</span><b id="ability-title">META VISION</b><small id="ability-copy">EL CAMPO ES TUYO</small></div>
+    <div class="goal-flash" id="goal-flash"><b id="goal-title">¡GOOOL!</b><span id="goal-copy">LECTURA PERFECTA</span></div>
+    <div class="power-meter" id="power-meter"><span>POTENCIA</span><div><i id="power-fill"></i></div></div>
+    <div class="controls" id="controls" aria-label="Controles del partido">
+      <div class="left-controls">
+        <div class="stick-zone" id="stick-zone" aria-label="Joystick de movimiento" role="application"><div class="stick-ring"><div class="stick-knob" id="stick-knob"></div></div><span class="stick-caption">MOVER</span></div>
+        <button class="sprint-control" id="sprint" aria-label="Esprintar"><span>⚡</span><small>SPRINT</small></button>
+      </div>
+      <div class="right-controls">
+        <button class="action-button special" data-action="special" aria-label="Habilidad especial"><span class="action-icon">◈</span><small>VISIÓN</small></button>
+        <button class="action-button dribble" data-action="dribble" aria-label="Regate"><span class="action-icon">✦</span><small>REGATE</small></button>
+        <button class="action-button passlong" data-action="long" aria-label="Pase largo"><span class="action-icon">⌁</span><small>LARGO</small></button>
+        <button class="action-button pass" data-action="pass" aria-label="Pase"><span class="action-icon">➤</span><small>PASE</small></button>
+        <button class="action-button shoot" data-action="shoot" aria-label="Disparar"><span class="action-icon">➤</span><small>TIRO</small></button>
+      </div>
+    </div>
+    <div class="bottom-hints"><span id="hint-left">MANTÉN PARA CARGAR · SUELTA PARA DISPARAR</span><span>◉ <b>ISAGI</b> · CONTROL EXCLUSIVO</span></div>
+    <div class="toast" id="toast"></div>
+    <section class="screen-overlay" id="start-screen">
+      <div class="menu-noise"></div><div class="menu-content">
+        <div class="eyebrow"><i></i> BLUE LOCK PROJECT · MATCH SIMULATION</div>
+        <h1>THE BATTLE<br><span>FOR 5 GOALS</span></h1>
+        <p>Un campo. Ocho egos. <b>El primero en marcar cinco, sobrevive.</b></p>
+        <div class="versus"><div><small>TU EQUIPO</small><b>ISAGI <i>XI</i></b><span>Nagi · Barou · Chigiri</span></div><div class="versus-mark">VS</div><div><small>RIVAL PRINCIPAL</small><b>RIN <i>XI</i></b><span>Bachira · Tokimitsu · Otoya</span></div></div>
+        <button class="start-button" id="start-button"><span>ENTRAR AL CAMPO</span><b>↗</b></button>
+        <div class="menu-footer">JOYSTICK <b>+</b> ACCIONES TÁCTILES <span>·</span> META VISIÓN <b>∞</b></div>
+      </div>
+      <div class="menu-side-label">STRIKER<br>PROJECT <b>01</b></div>
+    </section>
+    <section class="screen-overlay hidden" id="pause-screen">
+      <div class="pause-card"><div class="eyebrow"><i></i> PARTIDO EN PAUSA</div><h2>RESPIRA.<br><span>OBSERVA.</span></h2><p>El próximo movimiento puede decidirlo todo.</p><button class="start-button" id="resume-button"><span>VOLVER AL PARTIDO</span><b>↗</b></button><button class="text-button" id="restart-button">REINICIAR ENCUENTRO</button></div>
+    </section>
+    <section class="screen-overlay hidden" id="end-screen">
+      <div class="pause-card"><div class="eyebrow"><i></i> FIN DEL ENCUENTRO</div><h2 id="end-heading">EL EGO<br><span>PREVALECE.</span></h2><p id="end-message">El campo recuerda quién se atrevió a disparar.</p><div class="final-score" id="final-score">5 — 3</div><button class="start-button" id="again-button"><span>JUGAR DE NUEVO</span><b>↗</b></button></div>
+    </section>
+    <div class="rotate-hint">GIRA TU DISPOSITIVO PARA UNA MEJOR VISIÓN</div>
+  </div>
+</body>
+</html>
